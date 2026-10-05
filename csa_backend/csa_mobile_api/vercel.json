@@ -1,0 +1,8 @@
+{
+  "builds": [
+    { "src": "csa_mobile_api/wsgi.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "csa_mobile_api/wsgi.py" }
+  ]
+}

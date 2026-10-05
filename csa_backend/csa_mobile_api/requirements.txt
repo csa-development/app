@@ -5,8 +5,9 @@ django-ratelimit==4.1.0
 python-dotenv==1.2.2
 psycopg2-binary==2.9.12
 whitenoise==6.12.0
-uvicorn==0.34.3
 requests==2.34.2
 google-auth==2.56.2
 Pillow==12.3.0
--e ../csa_shared_models
+cloudinary==1.44.1
+django-cloudinary-storage==0.3.0
+csa-shared-models @ ./csa_shared_models_pkg

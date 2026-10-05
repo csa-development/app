@@ -1,4 +1,4 @@
-package com.example.my_first_flutter
+package gh.gov.csa.app
 
 import io.flutter.embedding.android.FlutterActivity
 

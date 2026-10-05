@@ -20,7 +20,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.my_first_flutter"
+    namespace = "gh.gov.csa.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

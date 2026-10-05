@@ -249,3 +249,32 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
+
+
+# ---- Vercel deployment overrides ----
+if os.environ.get('VERCEL'):
+    ALLOWED_HOSTS = ['.vercel.app'] + ALLOWED_HOSTS
+    CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
+
+    INSTALLED_APPS = INSTALLED_APPS + [
+        'cloudinary_storage',
+        'cloudinary',
+    ]
+
+    STORAGES = {
+        'default': {
+            'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
+        },
+        'staticfiles': {
+            'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+        },
+    }
+
+    # FileBasedCache does not survive between serverless invocations,
+    # which would reset the OTP lockout counter on every request.
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+            'LOCATION': 'django_cache_table',
+        }
+    }

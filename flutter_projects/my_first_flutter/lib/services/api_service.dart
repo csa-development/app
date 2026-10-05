@@ -79,36 +79,14 @@ class ApiService {
   // emulator's special loopback address to reach your PC's localhost.
   //
   // Just flip this one flag instead of hunting for the URL each time.
-  static const bool _useRealDevice = true;
-
-  // Update this if your PC's hotspot/network IP changes (check with
-  // `ipconfig` on Windows or `ifconfig`/System Settings on Mac). Was
-  // 172.20.10.4 (a stale hotspot address, no longer active) — this
-  // machine's real current WiFi IP is 192.168.31.58, which already
-  // matches csa_mobile_api/.env's ALLOWED_HOSTS entry for it.
-  static const String _realDeviceIp = '192.168.31.58';
-
-  // Points only at csa_mobile_api (citizen-facing process), never at
-  // csa_admin_api. Port 8000 is unchanged from before the mobile/admin
-  // split — csa_mobile_api kept the original port, csa_admin_api runs
-  // separately on 8001. Every path this file calls (register/,
-  // request-otp/, content/*, incidents/submit/, etc.) is a citizen
-  // route that only exists on csa_mobile_api.
-  // In a browser (flutter run -d chrome) the server is simply this PC's
-  // localhost — the phone/emulator addresses above don't apply.
-  static const String baseUrl = kIsWeb
-      ? 'https://localhost:8000/api'
-      : (_useRealDevice
-          ? 'https://$_realDeviceIp:8000/api'
-          : 'https://10.0.2.2:8000/api');
+  // Deployed citizen-facing API (csa_mobile_api on Vercel). Points only
+  // at csa_mobile_api, never at csa_admin_api.
+  static const String baseUrl = 'https://csa-mobile-api.vercel.app/api';
 
   // Domain for links put in shared text (WhatsApp, SMS, etc.) — separate
-  // from baseUrl above, which is this PC's LAN address and would be
-  // meaningless to anyone else. These links only work as real App
-  // Links/Universal Links once csa.gov.gh is actually pointed at wherever
-  // csa_mobile_api is deployed, and the app is signed with a key that
-  // matches /.well-known/assetlinks.json served there (see
-  // content/public_views.py in csa_mobile_api for that file).
+  // from baseUrl above. These links only work as real App Links/Universal
+  // Links once csa.gov.gh serves /.well-known/assetlinks.json matching
+  // the signing key (see content/public_views.py in csa_mobile_api).
   static const String publicWebBaseUrl = 'https://csa.gov.gh';
 
   // ===== AUTH-AWARE REQUEST WRAPPER =====
