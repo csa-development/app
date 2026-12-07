@@ -79,9 +79,10 @@ class ApiService {
   // emulator's special loopback address to reach your PC's localhost.
   //
   // Just flip this one flag instead of hunting for the URL each time.
-  // Deployed citizen-facing API (csa_mobile_api on Vercel). Points only
-  // at csa_mobile_api, never at csa_admin_api.
-  static const String baseUrl = 'https://csa-mobile-api.vercel.app/api';
+  // Deployed citizen-facing API (csa_mobile_api on the InterServer VPS,
+  // served under /mobile by Nginx). Points only at csa_mobile_api, never
+  // at csa_admin_api.
+  static const String baseUrl = 'https://mobile.csa.gov.gh/mobile/api';
 
   // Domain for links put in shared text (WhatsApp, SMS, etc.) — separate
   // from baseUrl above. These links only work as real App Links/Universal
